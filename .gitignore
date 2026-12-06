@@ -1,0 +1,16 @@
+# narzędzia developerskie (nie są częścią strony)
+node_modules/
+test-results/
+playwright-report/
+qa-shots/
+
+# prywatne zdjęcia — kotka została narysowana na ich podstawie, zdjęcia nie są potrzebne na stronie
+zdjeciaKota/
+
+# konfiguracje agentów i skilli — lokalne, nie publikować
+.agent/
+.agents/
+.claude/
+.cursor/
+.gemini/
+.impeccable/

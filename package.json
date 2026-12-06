@@ -1,0 +1,12 @@
+{
+  "name": "radio-0612",
+  "private": true,
+  "description": "Radio 06.12 — świąteczna transmisja. Strona statyczna; package.json służy wyłącznie do testów developerskich.",
+  "scripts": {
+    "serve": "python3 -m http.server 8642",
+    "test:qa": "node tests/qa.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

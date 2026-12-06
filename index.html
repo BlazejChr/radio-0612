@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Radio 06.12 · Świąteczna transmisja tylko dla Ciebie</title>
+  <meta name="description" content="Tajemnicza świąteczna audycja nadawana tylko dla jednej osoby. Dostrój radio i posłuchaj.">
+  <meta name="theme-color" content="#4a1830">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radio 06.12">
+  <meta property="og:description" content="Świąteczna transmisja tylko dla Ciebie.">
+  <meta property="og:image" content="https://blazejchr.github.io/radio-0612/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pl_PL">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Brygada1918-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- wspólne definicje: cień papieru i wycinankowa rozeta -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ps" x="-15%" y="-15%" width="130%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="2.4" stdDeviation="1.8" flood-color="#3a1426" flood-opacity=".34"/>
+    </filter>
+    <g id="petal">
+      <path d="M0 -6 C 7 -16, 7 -30, 0 -44 C -7 -30, -7 -16, 0 -6Z"/>
+      <circle cy="-34" r="2.6" fill="#c77c8e"/>
+      <path d="M0 -18 l3 -4 l-3 -4 l-3 4z" fill="#c77c8e"/>
+    </g>
+    <g id="rosette" filter="url(#ps)">
+      <g fill="#fbf0e4">
+        <use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+        <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+        <circle r="9"/>
+      </g>
+      <circle r="4.5" fill="#8e2c45"/>
+    </g>
+  </defs>
+</svg>
+<main class="room" id="room" data-stage="intro" data-power="off">
+
+  <!-- ŚWIAT ZA OKNEM: niebo z dziurkami gwiazd, śnieg i papierowe wzgórza -->
+  <div class="outside layer" id="outside" data-depth="0.1" aria-hidden="true">
+    <svg class="outside__sky" id="stars"></svg>
+    <canvas id="snow"></canvas>
+    <svg class="outside__hills" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#ps)">
+        <path d="M0 112 Q60 74 130 96 T262 86 T400 98 V170 H0Z" fill="#c9bcdb"/>
+        <path d="M70 92 l8 -22 l8 22z M300 86 l7 -20 l7 20z M318 90 l6 -16 l6 16z" fill="#6c5a80"/>
+      </g>
+      <g filter="url(#ps)">
+        <path d="M150 118 L178 96 L206 118 V140 H150Z" fill="#7e6a92"/>
+        <path d="M146 120 L178 94 L210 120 L204 121 L178 101 L152 121Z" fill="#fbf7ff"/>
+        <rect x="171" y="118" width="10" height="11" rx="1" fill="#f6cf7f"/>
+        <path d="M232 122 L252 106 L272 122 V140 H232Z" fill="#735f88"/>
+        <path d="M229 124 L252 104 L275 124 L270 125 L252 110 L234 125Z" fill="#fbf7ff"/>
+        <rect x="247" y="124" width="8" height="9" rx="1" fill="#f6cf7f"/>
+      </g>
+      <g filter="url(#ps)">
+        <path d="M0 140 Q80 116 170 134 T330 126 T400 136 V170 H0Z" fill="#f4eff7"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ŚCIANA z wyciętym oknem (kształt liczony w app.js) -->
+  <svg class="wall layer" id="wall" data-depth="0.3" aria-hidden="true"></svg>
+  <div class="lamp-glow" aria-hidden="true"></div>
+
+  <!-- RAMA OKNA I ZASŁONY -->
+  <div class="window layer" id="window" data-depth="0.34" aria-hidden="true">
+    <svg class="window__frame" viewBox="0 0 380 430" preserveAspectRatio="xMidYMid meet">
+      <g filter="url(#ps)">
+      <defs>
+        <path id="curtain" d="M38 16 C 36 120, 58 200, 96 250 C 70 300, 46 360, 34 430 L 0 430 L 0 16Z"/>
+      </defs>
+      <path d="M70 360 V160 A120 120 0 0 1 310 160 V360Z" fill="none" stroke="#f7ebdf" stroke-width="14"/>
+      <path d="M80 354 V160 A110 110 0 0 1 300 160 V354" fill="none" stroke="#d9a3ae" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <path d="M190 42 V360 M74 226 H306" stroke="#f7ebdf" stroke-width="8"/>
+      <rect x="50" y="356" width="280" height="20" rx="5" fill="#f7ebdf"/>
+      <rect x="56" y="376" width="268" height="5" rx="2" fill="#c9858f" opacity=".45"/>
+      <g>
+        <use href="#curtain" fill="#d48e9c"/>
+        <path d="M14 20 C 16 140, 30 210, 70 254 M24 20 C 30 150, 50 220, 84 252 M28 280 C 22 330, 14 380, 12 430" fill="none" stroke="#bf7584" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60 236 Q84 246 96 262" stroke="#e9b86a" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </g>
+      <g transform="translate(380 0) scale(-1 1)">
+        <use href="#curtain" fill="#d48e9c"/>
+        <path d="M14 20 C 16 140, 30 210, 70 254 M24 20 C 30 150, 50 220, 84 252 M28 280 C 22 330, 14 380, 12 430" fill="none" stroke="#bf7584" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60 236 Q84 246 96 262" stroke="#e9b86a" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </g>
+      <path d="M2 12 H378" stroke="#c9a063" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="6" cy="12" r="7" fill="#c9a063"/><circle cx="374" cy="12" r="7" fill="#c9a063"/>
+      </g>
+    </svg>
+  </div>
+
+  <svg class="garland layer" id="garland" data-depth="0.45" aria-hidden="true"></svg>
+
+  <!-- CHOINKA: warstwy papieru cięte nożyczkami zygzakowymi -->
+  <div class="tree layer" data-depth="0.55" aria-hidden="true">
+    <svg viewBox="0 0 220 340">
+      <g filter="url(#ps)"><path d="M70 300 Q60 336 110 336 Q160 336 150 300 Q130 290 110 294 Q90 290 70 300Z" fill="#f4e6d6"/><path d="M84 302 Q110 312 136 302" fill="none" stroke="#c98a95" stroke-width="2" stroke-dasharray="4 3.5" stroke-linecap="round"/></g>
+      <g filter="url(#ps)"><path d="M16 288 L110 150 L204 288 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0Z" fill="#f9e6e9"/><path d="M110 150 L204 288 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0 a11.75 9.40 0 0 1 -23.50 0Z" fill="#efcfd5"/></g>
+      <g filter="url(#ps)"><path d="M34 214 L110 92 L186 214 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0Z" fill="#fbeef0"/><path d="M110 92 L186 214 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0 a10.86 8.69 0 0 1 -21.71 0Z" fill="#f2d6db"/></g>
+      <g filter="url(#ps)"><path d="M54 146 L110 34 L166 146 a11.20 8.96 0 0 1 -22.40 0 a11.20 8.96 0 0 1 -22.40 0 a11.20 8.96 0 0 1 -22.40 0 a11.20 8.96 0 0 1 -22.40 0 a11.20 8.96 0 0 1 -22.40 0Z" fill="#fdf4f5"/><path d="M110 34 L166 146 a11.20 8.96 0 0 1 -22.40 0 a11.20 8.96 0 0 1 -22.40 0 a11.20 8.96 0 0 1 -22.40 0Z" fill="#f5dee2"/></g>
+      <g class="tree__lights">
+        <g class="bulb b1"><circle cx="62" cy="262" r="8" fill="#ffd88c" opacity=".3"/><circle cx="62" cy="262" r="3.2" fill="#ffe6ad"/></g>
+        <g class="bulb b2"><circle cx="114" cy="270" r="8" fill="#ffd88c" opacity=".3"/><circle cx="114" cy="270" r="3.2" fill="#ffe6ad"/></g>
+        <g class="bulb b3"><circle cx="164" cy="256" r="8" fill="#ffd88c" opacity=".3"/><circle cx="164" cy="256" r="3.2" fill="#ffe6ad"/></g>
+        <g class="bulb b4"><circle cx="80" cy="190" r="8" fill="#ffd88c" opacity=".3"/><circle cx="80" cy="190" r="3.2" fill="#ffe6ad"/></g>
+        <g class="bulb b5"><circle cx="140" cy="196" r="8" fill="#ffd88c" opacity=".3"/><circle cx="140" cy="196" r="3.2" fill="#ffe6ad"/></g>
+        <g class="bulb b6"><circle cx="100" cy="122" r="8" fill="#ffd88c" opacity=".3"/><circle cx="100" cy="122" r="3" fill="#ffe6ad"/></g>
+        <g class="bulb b7"><circle cx="128" cy="100" r="7" fill="#ffd88c" opacity=".3"/><circle cx="128" cy="100" r="2.8" fill="#ffe6ad"/></g>
+      </g>
+      <g filter="url(#ps)">
+        <g transform="translate(142 226)"><path d="M0 -2 L16 26 H-16Z" fill="#b8784a"/><path d="M0 5 L10 22 H-10Z" fill="none" stroke="#fff4ea" stroke-width="1.4" stroke-dasharray="2 2"/><path d="M0 16 c-3 -4 -7 0 0 5 c7 -5 3 -9 0 -5z" fill="#c43d4b"/></g>
+        <g transform="translate(74 164)" fill="#e39aac"><path d="M0 0 C -10 -8 -14 2 -8 6Z M0 0 C 10 -8 14 2 8 6Z"/><path d="M-1 1 L-5 12 M1 1 L5 12" stroke="#e39aac" stroke-width="2.4" stroke-linecap="round"/></g>
+        <circle cx="96" cy="248" r="6.5" fill="#8e2c45"/><circle cx="152" cy="170" r="5.5" fill="#e9b86a"/><circle cx="118" cy="216" r="5" fill="#e9b86a"/><circle cx="66" cy="214" r="4.5" fill="#8e2c45"/>
+      </g>
+      <g fill="#221b22" filter="url(#ps)">
+        <path d="M110 32 C 92 14, 72 22, 80 38 C 86 50, 104 42, 110 32Z"/>
+        <path d="M110 32 C 128 14, 148 22, 140 38 C 134 50, 116 42, 110 32Z"/>
+        <path d="M106 34 L94 64 L102 59 L106 66Z"/><path d="M114 34 L126 64 L118 59 L114 66Z"/>
+        <circle cx="110" cy="33" r="6"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- STÓŁ I KOCYK -->
+  <div class="table layer" data-depth="0.7" aria-hidden="true">
+    <div class="table__top"></div>
+    <div class="blanket"><div class="blanket__band"></div></div>
+  </div>
+
+  <!-- KUBEK KAKAO -->
+  <div class="mug layer" data-depth="0.85" aria-hidden="true">
+    <svg viewBox="0 0 132 152">
+      <g class="steam" fill="none" stroke="#fff8f2" stroke-width="4" stroke-linecap="round">
+        <path class="steam__a" d="M48 60 q-9 -12 0 -24 q9 -12 0 -26"/>
+        <path class="steam__b" d="M70 58 q-8 -11 0 -22 q8 -11 0 -22"/>
+      </g>
+      <g filter="url(#ps)">
+        <path d="M100 86 q26 0 26 19 q0 19 -26 19" fill="none" stroke="#f3e2d3" stroke-width="10"/>
+        <path d="M20 70 h84 v50 q0 24 -24 24 h-36 q-24 0 -24 -24z" fill="#fbf0e4"/>
+        <rect x="20" y="88" width="84" height="11" fill="#8e2c45"/>
+        <path d="M20 108 h84" stroke="#e7a9b6" stroke-width="2" stroke-dasharray="5 4"/>
+        <ellipse cx="62" cy="70" rx="42" ry="7" fill="#6b3a2a"/>
+        <rect x="44" y="62" width="14" height="10" rx="3" fill="#fffaf5"/>
+        <rect x="62" y="64" width="12" height="9" rx="3" fill="#f6cdd5"/>
+        <rect x="76" y="61" width="12" height="9" rx="3" fill="#fffaf5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- RADIO + MIMI -->
+  <div class="radio layer" data-depth="0.75" id="radio">
+    <svg class="radio__svg" id="radioSvg" viewBox="0 -178 620 596" role="group" aria-label="Różowe radio Mimi z kotką śpiącą na górze">
+      <defs>
+        <clipPath id="bodyClip"><path d="M44 372 H556 Q580 372 580 348 V120 Q580 40 500 40 H100 Q20 40 20 120 V348 Q20 372 44 372Z"/></clipPath>
+        <pattern id="cloth" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect width="6" height="6" fill="#f6d9d5"/>
+          <circle cx="1.5" cy="1.5" r=".9" fill="#e8c0bd"/><circle cx="4.5" cy="4.5" r=".9" fill="#e8c0bd"/>
+        </pattern>
+        <radialGradient id="dialLight" cx="50%" cy="55%" r="65%">
+          <stop offset="0" stop-color="#fff6e4"/><stop offset="1" stop-color="#f6dcc0"/>
+        </radialGradient>
+        <radialGradient id="eyeGlow"><stop offset="0" stop-color="#ffe9c8"/><stop offset="1" stop-color="#f3a3b4"/></radialGradient>
+      </defs>
+
+      <ellipse cx="306" cy="392" rx="300" ry="13" fill="#3a1426" opacity=".3"/>
+      <!-- nóżki -->
+      <g filter="url(#ps)"><rect x="62" y="364" width="62" height="24" rx="7" fill="#7a4a36"/>
+      <rect x="496" y="364" width="62" height="24" rx="7" fill="#7a4a36"/></g>
+
+      <!-- obudowa -->
+      <path d="M44 372 H556 Q580 372 580 348 V120 Q580 40 500 40 H100 Q20 40 20 120 V348 Q20 372 44 372Z" fill="#b9667a" transform="translate(7 8)"/>
+      <path d="M44 372 H556 Q580 372 580 348 V120 Q580 40 500 40 H100 Q20 40 20 120 V348 Q20 372 44 372Z" fill="#e79bab"/>
+      <g clip-path="url(#bodyClip)">
+        <path d="M0 30 H620 V82 Q310 70 0 82Z" fill="#f0b6c2"/>
+      </g>
+      <path d="M50 358 H550 Q566 358 566 342 V122 Q566 54 498 54 H102 Q34 54 34 122 V342 Q34 358 50 358Z" fill="none" stroke="#fbe6dc" stroke-width="2.2" stroke-dasharray="7 5" stroke-linecap="round"/>
+
+      <!-- magiczne oko -->
+      <g class="magic-eye" transform="translate(300 76)" filter="url(#ps)">
+        <circle r="17" fill="#6e1f35"/>
+        <circle r="12" fill="#2a1420"/>
+        <circle class="magic-eye__glow" r="9.5" fill="url(#eyeGlow)"/>
+        <path class="magic-eye__gap" id="eyeGap" d="M0 0 L0 -9.5Z" fill="#2a1420"/>
+        <circle r="2.6" fill="#2a1420"/>
+      </g>
+
+      <!-- skala -->
+      <g class="dial" id="dial" tabindex="0" role="slider" aria-label="Częstotliwość radia" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" aria-valuetext="0.0 MHz">
+        <rect x="58" y="96" width="484" height="96" rx="18" fill="#6e1f35" filter="url(#ps)"/>
+        <rect class="dial__glass" x="66" y="104" width="468" height="80" rx="13" fill="#2b1520"/>
+        <rect class="dial__light" x="66" y="104" width="468" height="80" rx="13" fill="url(#dialLight)"/>
+        <g class="dial__scale" id="scale"></g>
+        <g class="dial__names" id="dialNames"></g>
+        <g class="needle" id="needle">
+          <rect x="-1.6" y="106" width="3.2" height="76" rx="1.6" fill="#a1253f"/>
+          <circle cy="108" r="4" fill="#a1253f"/>
+        </g>
+        <rect class="dial__hit" x="40" y="80" width="520" height="128" fill="transparent"/>
+        <rect class="dial__focus" x="54" y="92" width="492" height="104" rx="21" fill="none"/>
+      </g>
+
+      <!-- głośnik -->
+      <rect x="58" y="212" width="310" height="134" rx="18" fill="url(#cloth)" filter="url(#ps)"/>
+      <g fill="#e2ae63" filter="url(#ps)">
+        <rect x="76" y="236" width="274" height="6" rx="3"/>
+        <rect x="76" y="262" width="274" height="6" rx="3"/>
+        <rect x="76" y="288" width="274" height="6" rx="3"/>
+        <rect x="76" y="314" width="274" height="6" rx="3"/>
+      </g>
+      <g class="badge" filter="url(#ps)">
+        <ellipse cx="213" cy="278" rx="60" ry="25" fill="#fbf0e4" stroke="#e2ae63" stroke-width="2.5"/>
+        <text x="213" y="289" text-anchor="middle" class="badge__text">Mimi</text>
+      </g>
+
+      <!-- klawisze-presety -->
+      <g id="presets"></g>
+
+      <!-- pokrętła -->
+      <g transform="translate(420 312)" filter="url(#ps)">
+        <circle r="27" fill="#6e1f35"/><circle r="21" fill="#8e2c45"/>
+        <rect x="-1.8" y="-19" width="3.6" height="11" rx="1.8" fill="#fbf0e4" transform="rotate(-30)"/>
+      </g>
+      <g transform="translate(504 312)" filter="url(#ps)">
+        <circle r="31" fill="#6e1f35"/>
+        <g id="tuneKnob"><circle r="25" fill="#8e2c45"/>
+          <g fill="#a8405a"><circle cx="0" cy="-21" r="2"/><circle cx="21" cy="0" r="2"/><circle cx="0" cy="21" r="2"/><circle cx="-21" cy="0" r="2"/></g>
+          <rect x="-1.8" y="-22" width="3.6" height="12" rx="1.8" fill="#fbf0e4"/>
+        </g>
+      </g>
+
+      <!-- MIMI -->
+      <g class="mimi" id="mimi" data-mood="sleep">
+        <g class="mimi__tail" id="mimiTail">
+          <path d="M452 26 C 520 14, 590 34, 594 110 C 597 162, 580 196, 566 214" fill="none" stroke="#d8d3de" stroke-width="22" stroke-linecap="round" transform="translate(-3 -3)"/>
+          <path d="M452 26 C 520 14, 590 34, 594 110 C 597 162, 580 196, 566 214" fill="none" stroke="#25232b" stroke-width="22" stroke-linecap="round"/>
+        </g>
+        <g class="mimi__body">
+          <path d="M150 46 C 150 -18, 232 -62, 332 -62 C 432 -62, 480 -18, 478 46 Z" fill="#d8d3de" transform="translate(-3 -4)"/>
+          <path d="M150 46 C 150 -18, 232 -62, 332 -62 C 432 -62, 480 -18, 478 46 Z" fill="#25232b"/>
+          <path d="M384 46 C 384 -8, 420 -38, 452 -30 C 480 -22, 486 18, 482 46Z" fill="#2c2a33" filter="url(#ps)"/>
+          <g fill="none" stroke="#34323c" stroke-width="3" stroke-linecap="round">
+            <path d="M268 -54 q5 18 -1 34"/><path d="M304 -60 q7 20 1 40"/><path d="M342 -61 q8 22 2 44"/><path d="M380 -56 q8 20 4 40"/><path d="M414 -46 q6 16 4 32"/>
+          </g>
+        </g>
+        <!-- koperta schowana pod łapkami -->
+        <g class="envelope" id="envelope" filter="url(#ps)">
+          <rect x="176" y="18" width="78" height="50" rx="4" fill="#fbf0e4"/>
+          <path d="M176 22 L215 48 L254 22" fill="none" stroke="#d9b9a9" stroke-width="2"/>
+          <circle cx="215" cy="47" r="6" fill="#a1253f"/>
+        </g>
+        <g class="mimi__paws">
+          <ellipse cx="180" cy="40" rx="27" ry="11" fill="#2b2931" filter="url(#ps)"/>
+          <ellipse cx="240" cy="42" rx="25" ry="10" fill="#2b2931" filter="url(#ps)"/>
+          <path d="M168 44 v-5 M178 45 v-5 M230 46 v-5 M240 47 v-5" stroke="#4b4652" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g class="mimi__head" id="mimiHead">
+          <g class="mimi__ear mimi__ear--l">
+            <path d="M150 -56 L146 -118 Q148 -126 156 -121 L200 -88Z" fill="#d8d3de" transform="translate(-3 -3)"/>
+            <path d="M150 -56 L146 -118 Q148 -126 156 -121 L200 -88Z" fill="#25232b"/>
+            <path d="M156 -66 L155 -108 L188 -86Z" fill="#7a4c5a"/>
+          </g>
+          <g class="mimi__ear mimi__ear--r">
+            <path d="M216 -88 L262 -121 Q270 -126 270 -118 L266 -56Z" fill="#d8d3de" transform="translate(-1 -4)"/>
+            <path d="M216 -88 L262 -121 Q270 -126 270 -118 L266 -56Z" fill="#25232b"/>
+            <path d="M228 -86 L261 -108 L260 -66Z" fill="#7a4c5a"/>
+          </g>
+          <path d="M140 -40 C 140 -84, 172 -100, 206 -100 C 240 -100, 272 -84, 272 -40 C 272 -4, 244 14, 206 14 C 168 14, 140 -4, 140 -40Z" fill="#d8d3de" transform="translate(-3 -3)"/>
+          <path d="M140 -40 C 140 -84, 172 -100, 206 -100 C 240 -100, 272 -84, 272 -40 C 272 -4, 244 14, 206 14 C 168 14, 140 -4, 140 -40Z" fill="#25232b"/>
+          <g fill="none" stroke="#35333d" stroke-width="3.2" stroke-linecap="round">
+            <path d="M195 -96 l2 15"/><path d="M206 -98 v17"/><path d="M217 -96 l-2 15"/>
+          </g>
+          <g class="mimi__ruff" fill="none" stroke="#d9d4de" stroke-linecap="round"><path d="M176 0 q8 12 16 4" stroke-width="2.6" opacity=".55"/><path d="M190 6 q8 10 16 2" stroke-width="2.6" opacity=".7"/><path d="M206 8 q8 8 16 -2" stroke-width="2.6" opacity=".6"/><path d="M222 2 q7 8 14 -4" stroke-width="2.2" opacity=".45"/></g>
+          <g class="mimi__eyes-open" id="eyesOpen">
+            <path d="M166 -44 Q181 -60 197 -44 Q181 -31 166 -44Z" fill="#d4d94a"/>
+            <path d="M215 -44 Q231 -60 246 -44 Q231 -31 215 -44Z" fill="#d4d94a"/>
+            <g class="mimi__pupils" id="pupils" fill="#141217">
+              <ellipse class="pupil" cx="181.5" cy="-44.5" rx="3.2" ry="8"/>
+              <ellipse class="pupil" cx="230.5" cy="-44.5" rx="3.2" ry="8"/>
+            </g>
+            <circle cx="185" cy="-49" r="1.8" fill="#fffdf0"/><circle cx="234" cy="-49" r="1.8" fill="#fffdf0"/>
+          </g>
+          <g class="mimi__eye-peek">
+            <path d="M215 -44 Q231 -54 246 -44 Q231 -36 215 -44Z" fill="#d4d94a"/>
+            <ellipse cx="230" cy="-44.5" rx="2.6" ry="4.6" fill="#141217"/>
+          </g>
+          <g class="mimi__eyes-closed" fill="none" stroke="#8c8896" stroke-width="3" stroke-linecap="round">
+            <path class="ec-l" d="M167 -43 Q181 -34 196 -43"/>
+            <path class="ec-r" d="M216 -43 Q231 -34 245 -43"/>
+          </g>
+          <path d="M200 -27 h12 l-6 7z" fill="#4a3a44"/>
+          <path d="M206 -20 q-5 7 -11 3 M206 -20 q5 7 11 3" fill="none" stroke="#6e6878" stroke-width="2" stroke-linecap="round"/>
+          <g stroke="#b3aebb" stroke-width="1.3" stroke-linecap="round" opacity=".7">
+            <path d="M184 -22 L128 -30 M184 -17 L130 -12 M228 -22 L284 -30 M228 -17 L282 -12"/>
+          </g>
+          <!-- bordowa kokardka -->
+          <g transform="translate(206 14)" filter="url(#ps)">
+            <path d="M0 0 C -14 -12 -26 -2 -20 8 C -15 14 -6 8 0 0Z" fill="#8e2c45"/>
+            <path d="M0 0 C 14 -12 26 -2 20 8 C 15 14 6 8 0 0Z" fill="#8e2c45"/>
+            <path d="M-3 2 L-10 18 M3 2 L10 18" stroke="#7a2239" stroke-width="4" stroke-linecap="round"/>
+            <circle r="5" fill="#6e1f35"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="dim" aria-hidden="true"></div>
+
+  <!-- INTERFEJS AUDYCJI -->
+  <div class="ui" id="ui">
+    <div class="sheet">
+      <section class="panel" id="panel" aria-live="polite"></section>
+      <div class="controls" id="controls"></div>
+    </div>
+  </div>
+
+  <!-- RAMA PUDEŁKA-DIORAMY z wycinankowymi rozetami w rogach -->
+  <div class="frame" aria-hidden="true">
+    <svg class="rosette rosette--tl" viewBox="-50 -50 100 100"><use href="#rosette"/></svg>
+    <svg class="rosette rosette--tr" viewBox="-50 -50 100 100"><use href="#rosette"/></svg>
+    <svg class="rosette rosette--bl" viewBox="-50 -50 100 100"><use href="#rosette"/></svg>
+    <svg class="rosette rosette--br" viewBox="-50 -50 100 100"><use href="#rosette"/></svg>
+  </div>
+
+</main>
+
+<!-- OSTATNIA TRANSMISJA -->
+<div class="letter" id="letter" hidden>
+  <article class="letter__sheet" id="letterSheet" tabindex="-1" aria-labelledby="letterHeading">
+    <header class="letter__head">
+      <p class="letter__kicker" id="letterHeading"></p>
+      <p class="letter__freq">06.12</p>
+    </header>
+    <div class="letter__body" id="letterBody"></div>
+    <div class="letter__actions" id="letterActions"></div>
+    <svg class="letter__cat" viewBox="0 0 220 120" aria-hidden="true">
+      <path d="M40 104 C 20 60, 80 30, 130 34 C 186 38, 210 70, 196 100 Z" fill="#25232b"/>
+      <path d="M90 40 C 130 28, 176 40, 194 70" fill="none" stroke="#6a5d68" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <path d="M196 98 C 200 116, 120 120, 60 112" fill="none" stroke="#25232b" stroke-width="15" stroke-linecap="round"/>
+      <g class="letter__cat-breath">
+        <path d="M28 66 L24 30 L52 50Z" fill="#25232b"/><path d="M30 58 L29 38 L45 50Z" fill="#7a4c5a"/>
+        <path d="M70 48 L92 28 L94 62Z" fill="#25232b"/><path d="M76 50 L90 36 L90 56Z" fill="#7a4c5a"/>
+        <ellipse cx="60" cy="82" rx="42" ry="32" fill="#25232b"/>
+        <path d="M38 80 Q46 86 54 80 M68 80 Q76 86 84 80" fill="none" stroke="#8c8896" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M57 92 h7 l-3.5 4z" fill="#4a3a44"/>
+      </g>
+    </svg>
+  </article>
+</div>
+
+<!-- NIESPODZIANKA -->
+<div class="gift" id="gift" hidden>
+  <div class="gift__stage">
+    <div class="gift__envelope" id="giftEnvelope" aria-hidden="true">
+      <div class="gift__env-back"></div>
+      <div class="gift__ticket-wrap" id="ticketWrap">
+        <article class="ticket" id="ticket" aria-labelledby="ticketTitle">
+          <div class="ticket__main">
+            <h2 class="ticket__title" id="ticketTitle"></h2>
+            <p class="ticket__date" id="ticketDate"></p>
+            <p class="ticket__details" id="ticketDetails"></p>
+            <p class="ticket__who" id="ticketWho"></p>
+          </div>
+          <div class="ticket__stub">
+            <svg class="ticket__skate" viewBox="0 0 80 70" aria-hidden="true">
+              <path d="M18 8 h22 q4 0 4 4 v18 q14 2 22 8 q6 5 0 10 H14 q-4 0 -4 -4 V12 q0 -4 8 -4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M22 16 l10 0 M22 23 l10 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M8 58 H66 q6 0 8 -6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M20 48 v10 M54 48 v10" stroke="currentColor" stroke-width="3"/>
+            </svg>
+            <p class="ticket__stub-text" id="ticketStub"></p>
+          </div>
+        </article>
+      </div>
+      <div class="gift__env-front"></div>
+      <div class="gift__env-flap"></div>
+    </div>
+    <div class="gift__closing" id="giftClosing"></div>
+  </div>
+</div>
+
+<!-- dźwięk nad wszystkim, także nad listem i biletem: zawsze da się wyciszyć -->
+<button class="sound" id="soundBtn" type="button" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="sound__waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="sound__x" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span class="sound__label" id="soundLabel">Dźwięk włączony</span>
+  </button>
+<div class="grain" aria-hidden="true"></div>
+<noscript><p class="noscript">Ta audycja potrzebuje włączonego JavaScriptu.</p></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
